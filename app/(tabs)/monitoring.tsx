@@ -4,7 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card, Text, useTheme } from 'react-native-paper';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useBraceletData } from '@/hooks/useBraceletData';
+import useBraceletData from "../../hooks/useBraceletData"; // ✅
+
 
 export default function MonitoringScreen() {
   const theme = useTheme();

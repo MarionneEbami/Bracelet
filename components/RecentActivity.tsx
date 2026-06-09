@@ -52,12 +52,12 @@ export function RecentActivity() {
       </Text>
       
       <Card style={[styles.card, { backgroundColor: theme.colors.surfaceVariant }]}>
-        <Card.Content style={styles.content}>
+        <Card.Content style={{ backgroundColor: '#C8E6C9' }}>
           {activities.map((activity, index) => (
             <View key={activity.id} style={styles.activityItem}>
               <View style={styles.activityLeft}>
                 <View style={[styles.iconContainer, { backgroundColor: activity.color }]}>
-                  <MaterialIcons name={activity.icon} size={20} color="#FFFFFF" />
+                  <MaterialIcons name={activity.icon} size={20} color="#F2FCF3FF" />
                 </View>
                 <View style={styles.activityDetails}>
                   <Text variant="titleSmall" style={styles.activityTitle}>

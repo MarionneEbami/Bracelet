@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bienvenue sur NeuroWatch</title>
+    <!-- Remplacement du CDN Tailwind par une solution alternative -->
+    <script src="https://unpkg.com/tailwindcss-jit-cdn"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="NeuroWatch - Plateforme de suivi des enfants" />
+    <meta property="og:description" content="Rejoignez notre plateforme dédiée au suivi et à l'accompagnement des enfants. Votre invitation vous donne accès à un espace personnalisé." />
+    <meta property="og:url" content="https://www.onspace.ai" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OnSpace.AI" />
+    <meta property="og:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9b1kjy.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NeuroWatch - Plateforme de suivi des enfants" />
+    <meta name="twitter:description" content="Rejoignez notre plateforme dédiée au suivi et à l'accompagnement des enfants. Votre invitation vous donne accès à un espace personnalisé." />
+    <meta name="twitter:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9b1kjy.jpg" />
+    <meta name="twitter:url" content="https://www.onspace.ai" />
+
+    <style>
+        /* Styles Tailwind alternatifs */
+        
+        .container {
+            width: 100%;
+            padding-right: 1rem;
+            padding-left: 1rem;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                max-width: 640px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1024px;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1280px;
+            }
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .min-h-screen {
+            min-height: 100vh;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .max-w-md {
+            max-width: 28rem;
+        }
+        
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .p-4 {
+            padding: 1rem;
+        }
+        
+        .p-6 {
+            padding: 1.5rem;
+        }
+        
+        .md\:p-6 {
+            padding: 1.5rem;
+        }
+        
+        .bg-gradient-to-br {
+            background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+        }
+        
+        .from-green-400 {
+            --tw-gradient-from: #4ade80;
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(74, 222, 128, 0));
+        }
+        
+        .via-green-500 {
+            --tw-gradient-stops: var(--tw-gradient-from), #27AE60, var(--tw-gradient-to, rgba(39, 174, 96, 0));
+        }
+        
+        .to-green-600 {
+            --tw-gradient-to: #219A52;
+        }
+        
+        .text-white {
+            color: white;
+        }
+        
+        .font-sans {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .bg-white\/10 {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .backdrop-blur-lg {
+            backdrop-filter: blur(16px);
+        }
+        
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+        
+        .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .border {
+            border-width: 1px;
+        }
+        
+        .border-white\/20 {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .space-y-6>*+* {
+            margin-top: 1.5rem;
+        }
+        
+        .space-y-4>*+* {
+            margin-top: 1rem;
+        }
+        
+        .space-y-3>*+* {
+            margin-top: 0.75rem;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem;
+        }
+        
+        .text-3xl {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+        
+        .opacity-90 {
+            opacity: 0.9;
+        }
+        
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        
+        .h-12 {
+            height: 3rem;
+        }
+        
+        .w-12 {
+            width: 3rem;
+        }
+        
+        .border-4 {
+            border-width: 4px;
+        }
+        
+        .border-white\/30 {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .border-t-green-500 {
+            border-top-color: #27AE60;
+        }
+        /* Styles inspirés de React Native */
+        
+        .react-native-input {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            border-color: #E0E0E0;
+            border-width: 1px;
+            border-radius: 12px;
+            padding-left: 12px;
+            padding-right: 12px;
+            background-color: #F9F9F9;
+            height: 48px;
+        }
+        
+        .react-native-input-error {
+            border-color: #DC3545;
+        }
+        
+        .react-native-input:focus-within {
+            border-color: #27AE60;
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+        }
+        
+        .react-native-icon {
+            margin-right: 8px;
+            color: #27AE60;
+        }
+        
+        .react-native-input-field {
+            flex: 1;
+            height: 100%;
+            font-size: 14px;
+            color: #333333;
+            outline: none;
+            background: transparent;
+            border: none;
+        }
+        
+        .react-native-error {
+            color: #DC3545;
+            font-size: 12px;
+            margin-top: 4px;
+            margin-left: 8px;
+        }
+        
+        .react-native-button {
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(to right, #2ECC71, #27AE60);
+            padding: 14px 24px;
+        }
+        
+        .react-native-button:disabled {
+            opacity: 0.6;
+        }
+        
+        .react-native-button-content {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .react-native-password-validation {
+            margin-top: 5px;
+            margin-left: 8px;
+        }
+        
+        .react-native-validation-text {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 2px;
+        }
+        
+        .react-native-validation-success {
+            color: #28A745;
+            font-weight: 500;
+        }
+        
+        .demo-mode-indicator {
+            background-color: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        
+        .demo-mode-text {
+            color: #D97706;
+            font-size: 14px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        /* Styles pour les écrans de démo */
+        
+        .error-card {
+            background-color: rgba(231, 76, 60, 0.2);
+            backdrop-filter: blur(16px);
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-primary {
+            background-color: #27AE60;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+            transform: scale(1);
+        }
+        
+        .btn-primary:hover {
+            background-color: #219A52;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: #219A52;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+            transform: scale(1);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #166534;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #mode-indicator {
+            background-color: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .mode-indicator-text {
+            color: #D97706;
+            font-size: 14px;
+        }
+        
+        .verified {
+            border: 2px solid #27AE60;
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-green-400 via-green-500 to-green-600 p-4 md:p-6 flex items-center justify-center text-white font-sans">
+    <div class="w-full max-w-md mx-auto">
+
+        <!-- Écran de chargement -->
+        <div id="loading-screen" class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-8 shadow-2xl border border-white/20">
+            <div class="flex flex-col items-center space-y-6">
+                <div class="animate-spin rounded-full h-12 w-12 border-4 border-white/30 border-t-green-500"></div>
+                <p class="text-lg text-center opacity-90">Vérification de votre invitation...</p>
+            </div>
+        </div>
+
+        <!-- Écran d'erreur avec retry -->
+        <div id="error-screen" class="error-card hidden">
+            <div class="text-center space-y-4">
+                <div class="text-4xl mb-4"><i class="fas fa-exclamation-triangle text-red-500"></i></div>
+                <h2 class="text-2xl font-bold text-red-500">Problème de connexion</h2>
+                <p id="error-text" class="text-white/90 leading-relaxed">
+                    Impossible de se connecter au serveur. Nous allons utiliser le mode démonstration.
+                </p>
+                <div class="space-y-3">
+                    <button onclick="retryConnection()" class="btn-primary w-full">
+                        <i class="fas fa-redo mr-2"></i> Réessayer la connexion
+                    </button>
+                    <button onclick="useDemoMode()" class="btn-secondary w-full">
+                        <i class="fas fa-play-circle mr-2"></i> Continuer en mode démo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran principal de bienvenue -->
+        <div id="welcome-screen" class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-8 shadow-2xl border border-white/20 hidden">
+            <div class="text-center space-y-6">
+                <!-- Logo & Brand -->
+                <div class="space-y-2">
+                    <h1 class="text-2xl md:text-3xl font-bold">Bienvenue sur NeuroWatch</h1>
+                    <p class="text-white/90 leading-relaxed">
+                        Rejoignez notre plateforme dédiée au suivi et à l'accompagnement des enfants. Votre invitation vous donne accès à un espace personnalisé.
+                    </p>
+                </div>
+
+                <!-- Mode indicator -->
+                <div id="mode-indicator" class="hidden">
+                    <p class="mode-indicator-text text-center">
+                        <i class="fas fa-info-circle mr-2"></i>Mode démonstration - Utilisation des données du token
+                    </p>
+                </div>
+
+                <!-- Invitation Info -->
+                <div id="invitation-details" class="bg-white/20 rounded-xl p-4 space-y-3">
+                    <p class="text-sm font-medium opacity-90">Invitation pour :</p>
+                    <div id="email-display" class="bg-white/30 px-4 py-2 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope text-xs"></i>
+                    </div>
+                    <div id="role-display" class="bg-green-500 px-4 py-2 rounded-full font-bold text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-user-md text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-3">
+                    <button id="main-button" onclick="openForm()" class="react-native-button text-white font-semibold py-4 px-6 transition-all duration-300 transform hover:scale-105 hover:shadow-lg focus:outline-none flex items-center justify-center gap-2">
+                        <i class="fas fa-user-plus"></i>
+                        S'inscrire en tant que <span id="role-text"></span>
+                    </button>
+
+                    <button id="alt-button" onclick="openAltForm()" class="btn-secondary hidden flex items-center justify-center gap-2">
+                        <i class="fas fa-user-plus"></i>
+                        S'inscrire en tant que <span id="alt-role-text"></span>
+                    </button>
+                </div>
+
+                <!-- Download Section -->
+                <div class="pt-6 border-t border-white/20 space-y-4">
+                    <p class="text-white/90 font-medium">Déjà inscrit ? Téléchargez l'application :</p>
+                    <div class="flex gap-3 justify-center">
+                        <a href="https://play.google.com/store/apps/details?id=com.votre.app" class="bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition-colors duration-300 flex items-center gap-2 text-sm font-medium">
+                            <i class="fab fa-google-play text-lg"></i> Google Play
+                        </a>
+                        <a href="https://apps.apple.com/app/id123456" class="bg-white/20 hover:bg-white/30 px-4 py-3 rounded-lg transition-colors duration-300 flex items-center gap-2 text-sm font-medium">
+                            <i class="fab fa-apple text-lg"></i> App Store
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulaire d'inscription -->
+        <div id="form-screen" class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-8 shadow-2xl border border-white/20 hidden">
+            <div class="space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-2xl font-bold flex items-center justify-center gap-2">
+                        <i class="fas fa-clipboard-list"></i> Formulaire d'inscription
+                    </h2>
+                    <p class="text-white/90">Complétez vos informations pour finaliser votre inscription</p>
+                </div>
+
+                <form id="inscription-form" class="space-y-4">
+                    <input type="hidden" id="invitation-token" />
+                    <input type="hidden" id="email" />
+                    <input type="hidden" id="role" />
+
+                    <!-- Nom -->
+                    <div class="relative">
+                        <div class="react-native-input" id="nom-container">
+                            <i class="fas fa-user react-native-icon"></i>
+                            <input type="text" id="nom" placeholder="Votre nom" required class="react-native-input-field" oninput="validateField('nom')" />
+                        </div>
+                        <div id="nom-error" class="react-native-error hidden"></div>
+                    </div>
+
+                    <!-- Prénom -->
+                    <div class="relative">
+                        <div class="react-native-input" id="prenom-container">
+                            <i class="fas fa-user react-native-icon"></i>
+                            <input type="text" id="prenom" placeholder="Votre prénom" required class="react-native-input-field" oninput="validateField('prenom')" />
+                        </div>
+                        <div id="prenom-error" class="react-native-error hidden"></div>
+                    </div>
+
+                    <!-- Téléphone -->
+                    <div class="relative">
+                        <div class="react-native-input" id="telephone-container">
+                            <i class="fas fa-phone react-native-icon"></i>
+                            <input type="tel" id="telephone" placeholder="Numéro de téléphone" required class="react-native-input-field" oninput="validateField('telephone')" />
+                        </div>
+                        <div id="telephone-error" class="react-native-error hidden"></div>
+                    </div>
+
+                    <!-- Mot de passe -->
+                    <div class="relative">
+                        <div class="react-native-input" id="mot_de_passe-container">
+                            <i class="fas fa-lock react-native-icon"></i>
+                            <input type="password" id="mot_de_passe" placeholder="Mot de passe (min. 8 caractères)" required minlength="8" class="react-native-input-field" oninput="validatePassword()" />
+                            <button type="button" class="ml-2 text-gray-500" onclick="togglePasswordVisibility('mot_de_passe')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="password-error" class="react-native-error hidden"></div>
+
+                        <!-- Indicateurs de validation du mot de passe -->
+                        <div id="password-validation" class="react-native-password-validation hidden">
+                            <div id="length-validation" class="react-native-validation-text">
+                                • Minimum 8 caractères
+                            </div>
+                            <div id="uppercase-validation" class="react-native-validation-text">
+                                • Une majuscule
+                            </div>
+                            <div id="number-validation" class="react-native-validation-text">
+                                • Un chiffre
+                            </div>
+                            <div id="special-validation" class="react-native-validation-text">
+                                • Un caractère spécial
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation du mot de passe -->
+                    <div class="relative">
+                        <div class="react-native-input" id="confirm_password-container">
+                            <i class="fas fa-lock react-native-icon"></i>
+                            <input type="password" id="confirm_password" placeholder="Confirmer le mot de passe" required class="react-native-input-field" oninput="validatePasswordConfirmation()" />
+                            <button type="button" class="ml-2 text-gray-500" onclick="togglePasswordVisibility('confirm_password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="confirm-error" class="react-native-error hidden"></div>
+                    </div>
+
+                    <button type="submit" class="w-full react-native-button disabled:opacity-50 text-white font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg focus:outline-none">
+                        <div class="react-native-button-content">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <span id="submit-text">Finaliser l'inscription</span>
+                        </div>
+                    </button>
+                </form>
+
+                <button onclick="backToWelcome()" class="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 focus:outline-none flex items-center justify-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+            </div>
+        </div>
+
+        <!-- Écran de succès -->
+        <div id="success-screen" class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-8 shadow-2xl border border-white/20 hidden">
+            <div class="text-center space-y-6">
+                <div class="text-6xl">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-green-500">Inscription réussie !</h2>
+                <p class="text-white/90 leading-relaxed">
+                    Votre compte a été créé avec succès. Vous pouvez maintenant télécharger l'application et vous connecter.
+                </p>
+                <div class="space-y-3">
+                    <a href="https://play.google.com/store/apps/details?id=com.votre.app" class="block w-full react-native-button text-white font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg flex items-center justify-center gap-2">
+                        <i class="fab fa-google-play"></i> Télécharger sur Google Play
+                    </a>
+                    <a href="https://apps.apple.com/app/id123456" class="block w-full btn-secondary flex items-center justify-center gap-2">
+                        <i class="fab fa-apple"></i> Télécharger sur App Store
+                    </a>
+                </div>
+                <button onclick="resetToWelcome()" class="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-redo"></i> Nouvelle inscription
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Utiliser l'origine actuelle au lieu d'une URL codée en dur
+        const API_URL = window.location.origin;
+        let currentInvitation = null;
+        let isDemoMode = false;
+
+        // Récupérer le token depuis l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+
+        // Fonctions de gestion des écrans
+        function showScreen(screenId) {
+            const screens = ['loading-screen', 'error-screen', 'welcome-screen', 'form-screen', 'success-screen'];
+            screens.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.classList.toggle('hidden', id !== screenId);
+                }
+            });
+        }
+
+        // Fonctions de validation
+        function validateField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(`${fieldId}-error`);
+            const container = document.getElementById(`${fieldId}-container`);
+
+            if (!field || !errorElement || !container) return false;
+
+            // Réinitialiser l'état d'erreur
+            container.classList.remove('react-native-input-error');
+            errorElement.classList.add('hidden');
+
+            // Validation spécifique selon le champ
+            let isValid = true;
+            let errorMessage = '';
+
+            if (!field.value.trim()) {
+                isValid = false;
+                errorMessage = 'Ce champ est requis';
+            } else if (fieldId === 'telephone') {
+                const phoneRegex = /^[0-9+\-\s()]{10,20}$/;
+                if (!phoneRegex.test(field.value)) {
+                    isValid = false;
+                    errorMessage = 'Numéro de téléphone invalide';
+                }
+            }
+
+            if (!isValid) {
+                container.classList.add('react-native-input-error');
+                errorElement.textContent = errorMessage;
+                errorElement.classList.remove('hidden');
+            }
+
+            return isValid;
+        }
+
+        function validatePassword() {
+            const password = document.getElementById('mot_de_passe');
+            const errorElement = document.getElementById('password-error');
+            const container = document.getElementById('mot_de_passe-container');
+            const validationElement = document.getElementById('password-validation');
+
+            if (!password || !errorElement || !container || !validationElement) return false;
+
+            // Réinitialiser l'état d'erreur
+            container.classList.remove('react-native-input-error');
+            errorElement.classList.add('hidden');
+
+            // Afficher les indicateurs de validation
+            validationElement.classList.remove('hidden');
+
+            // Validation du mot de passe
+            let isValid = true;
+            let errorMessage = '';
+
+            if (!password.value.trim()) {
+                isValid = false;
+                errorMessage = 'Le mot de passe est requis';
+            } else {
+                // Mettre à jour les indicateurs de validation
+                updatePasswordValidationIndicators(password.value);
+
+                if (password.value.length < 8) {
+                    isValid = false;
+                    errorMessage = 'Le mot de passe doit contenir au moins 8 caractères';
+                } else if (!/[A-Z]/.test(password.value)) {
+                    isValid = false;
+                    errorMessage = 'Le mot de passe doit contenir au moins une majuscule';
+                } else if (!/[0-9]/.test(password.value)) {
+                    isValid = false;
+                    errorMessage = 'Le mot de passe doit contenir au moins un chiffre';
+                } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(password.value)) {
+                    isValid = false;
+                    errorMessage = 'Le mot de passe doit contenir au moins un caractère spécial';
+                }
+            }
+
+            if (!isValid && password.value.trim()) {
+                container.classList.add('react-native-input-error');
+                errorElement.textContent = errorMessage;
+                errorElement.classList.remove('hidden');
+            }
+
+            return isValid;
+        }
+
+        function updatePasswordValidationIndicators(password) {
+            // Longueur
+            const lengthValidation = document.getElementById('length-validation');
+            if (lengthValidation) {
+                lengthValidation.className = password.length >= 8 ?
+                    'react-native-validation-text react-native-validation-success' :
+                    'react-native-validation-text';
+            }
+
+            // Majuscule
+            const uppercaseValidation = document.getElementById('uppercase-validation');
+            if (uppercaseValidation) {
+                uppercaseValidation.className = /[A-Z]/.test(password) ?
+                    'react-native-validation-text react-native-validation-success' :
+                    'react-native-validation-text';
+            }
+
+            // Chiffre
+            const numberValidation = document.getElementById('number-validation');
+            if (numberValidation) {
+                numberValidation.className = /[0-9]/.test(password) ?
+                    'react-native-validation-text react-native-validation-success' :
+                    'react-native-validation-text';
+            }
+
+            // Caractère spécial
+            const specialValidation = document.getElementById('special-validation');
+            if (specialValidation) {
+                specialValidation.className = /[!@#$%^&*(),.?":{}|<>]/.test(password) ?
+                    'react-native-validation-text react-native-validation-success' :
+                    'react-native-validation-text';
+            }
+        }
+
+        function validatePasswordConfirmation() {
+            const password = document.getElementById('mot_de_passe');
+            const confirmPassword = document.getElementById('confirm_password');
+            const errorElement = document.getElementById('confirm-error');
+            const container = document.getElementById('confirm_password-container');
+
+            if (!password || !confirmPassword || !errorElement || !container) return false;
+
+            // Réinitialiser l'état d'erreur
+            container.classList.remove('react-native-input-error');
+            errorElement.classList.add('hidden');
+
+            let isValid = true;
+
+            if (confirmPassword.value && password.value !== confirmPassword.value) {
+                isValid = false;
+                container.classList.add('react-native-input-error');
+                errorElement.textContent = 'Les mots de passe ne correspondent pas';
+                errorElement.classList.remove('hidden');
+            }
+
+            return isValid;
+        }
+
+        function togglePasswordVisibility(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (!field) return;
+
+            const eyeIcon = field.parentNode.querySelector('button i');
+            if (!eyeIcon) return;
+
+            if (field.type === 'password') {
+                field.type = 'text';
+                eyeIcon.className = 'fas fa-eye-slash';
+            } else {
+                field.type = 'password';
+                eyeIcon.className = 'fas fa-eye';
+            }
+        }
+
+        async function processInvitation(token) {
+            try {
+                // Try to verify via API first
+                const response = await fetch(`/api/verify-invitation?token=${token}`);
+
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        console.warn('API endpoint not found, falling back to local decoding');
+                        return decodeTokenLocally(token);
+                    }
+                    throw new Error(`API responded with status ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data;
+
+            } catch (error) {
+                console.error('Erreur API, tentative de décodage local:', error);
+                return decodeTokenLocally(token);
+            }
+        }
+
+        // Décoder le JWT token pour extraire les informations
+        function decodeTokenLocally(token) {
+            try {
+                // Simple base64 decoding (note: this doesn't verify the signature)
+                const payload = token.split('.')[1];
+                // Remplacer les caractères URL-safe
+                const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+                const decoded = JSON.parse(atob(base64));
+                return {
+                    valid: true,
+                    data: decoded,
+                    fromAPI: false
+                };
+            } catch (e) {
+                throw new Error('Token invalide');
+            }
+        }
+
+        // Ensure DOM element exists before manipulating it
+        function updateUI(data) {
+            const element = document.getElementById('invitation-details');
+            if (element) {
+                element.classList.add('verified');
+                // Update content
+            } else {
+                console.error('Element #invitation-details not found');
+            }
+        }
+
+        async function handleProcessInvitation() {
+            if (!token) {
+                showError("Le lien d'invitation est invalide ou le token est manquant.");
+                return;
+            }
+
+            try {
+                // Délai de chargement pour une meilleure UX
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Utiliser la nouvelle fonction processInvitation
+                const result = await processInvitation(token);
+
+                if (result.valid) {
+                    // Vérifier si les données nécessaires sont présentes
+                    if (result.data && result.data.invitedEmail && result.data.invitedRole) {
+                        const invitation = {
+                            email: result.data.invitedEmail,
+                            role: result.data.invitedRole,
+                            idusers: result.data.idusers
+                        };
+
+                        // Vérifier si nous sommes en mode démo (décodage local)
+                        isDemoMode = !result.fromAPI;
+                        showWelcomeScreen(invitation, token);
+
+                        // Afficher l'indicateur de mode démo si nécessaire
+                        const modeIndicator = document.getElementById('mode-indicator');
+                        if (modeIndicator && isDemoMode) {
+                            modeIndicator.classList.remove('hidden');
+                        }
+
+                        // Mettre à jour l'UI
+                        updateUI(result.data);
+                    } else {
+                        throw new Error("Données d'invitation incomplètes dans le token.");
+                    }
+                } else {
+                    throw new Error("Invitation invalide.");
+                }
+
+            } catch (error) {
+                console.error('Erreur lors du traitement de l\'invitation:', error);
+                showError(error.message || "Une erreur inattendue est survenue lors de la vérification de l'invitation.");
+            }
+        }
+
+        function showWelcomeScreen(invitation, token) {
+            currentInvitation = invitation;
+            showScreen('welcome-screen');
+
+            // Afficher les informations d'invitation
+            const emailDisplay = document.getElementById('email-display');
+            if (emailDisplay) {
+                emailDisplay.innerHTML = `<i class="fas fa-envelope text-xs mr-2"></i>${invitation.email}`;
+            }
+
+            const roleDisplay = document.getElementById('role-display');
+            if (roleDisplay) {
+                const roleIcon = invitation.role === 'tuteur' ? 'fa-user-friends' : 'fa-user-md';
+                roleDisplay.innerHTML = `<i class="fas ${roleIcon} text-xs mr-2"></i>${invitation.role === 'tuteur' ? 'Tuteur' : 'Médecin'}`;
+            }
+
+            const roleText = document.getElementById('role-text');
+            if (roleText) {
+                roleText.textContent = invitation.role === 'tuteur' ? 'Tuteur' : 'Médecin';
+            }
+
+            // Stocker les données pour le formulaire
+            const tokenInput = document.getElementById('invitation-token');
+            const emailInput = document.getElementById('email');
+            const roleInput = document.getElementById('role');
+
+            if (tokenInput) tokenInput.value = token;
+            if (emailInput) emailInput.value = invitation.email;
+            if (roleInput) roleInput.value = invitation.role;
+
+            // Afficher le bouton alternatif si nécessaire
+            const altButton = document.getElementById('alt-button');
+            const altRoleText = document.getElementById('alt-role-text');
+
+            if (altButton && altRoleText) {
+                if (invitation.role === 'tuteur') {
+                    altButton.classList.remove('hidden');
+                    altRoleText.textContent = 'Médecin';
+                } else if (invitation.role === 'medecin') {
+                    altButton.classList.remove('hidden');
+                    altRoleText.textContent = 'Tuteur';
+                }
+            }
+        }
+
+        function showError(message) {
+            showScreen('error-screen');
+            const errorText = document.getElementById('error-text');
+            if (errorText) {
+                errorText.textContent = message;
+            }
+        }
+
+        function retryConnection() {
+            showScreen('loading-screen');
+            isDemoMode = false;
+            const modeIndicator = document.getElementById('mode-indicator');
+            if (modeIndicator) {
+                modeIndicator.classList.add('hidden');
+            }
+            handleProcessInvitation();
+        }
+
+        function useDemoMode() {
+            if (token) {
+                try {
+                    const result = decodeTokenLocally(token);
+                    if (result.valid && result.data.invitedEmail && result.data.invitedRole) {
+                        const mockInvitation = {
+                            email: result.data.invitedEmail,
+                            role: result.data.invitedRole,
+                            parentId: result.data.parentId
+                        };
+
+                        isDemoMode = true;
+                        showWelcomeScreen(mockInvitation, token);
+                        const modeIndicator = document.getElementById('mode-indicator');
+                        if (modeIndicator) {
+                            modeIndicator.classList.remove('hidden');
+                        }
+                    } else {
+                        showError("Impossible de décoder le token d'invitation.");
+                    }
+                } catch (error) {
+                    showError("Token d'invitation invalide.");
+                }
+            } else {
+                showError("Aucun token d'invitation trouvé.");
+            }
+        }
+
+        function openForm() {
+            showScreen('form-screen');
+        }
+
+        function openAltForm() {
+            if (!currentInvitation) return;
+
+            const altRole = currentInvitation.role === 'tuteur' ? 'medecin' : 'tuteur';
+            const roleInput = document.getElementById('role');
+            if (roleInput) {
+                roleInput.value = altRole;
+            }
+            showScreen('form-screen');
+        }
+
+        function backToWelcome() {
+            showScreen('welcome-screen');
+            // Réinitialiser le formulaire
+            const form = document.getElementById('inscription-form');
+            if (form) form.reset();
+
+            const roleInput = document.getElementById('role');
+            if (roleInput && currentInvitation) {
+                roleInput.value = currentInvitation.role;
+            }
+
+            const passwordError = document.getElementById('password-error');
+            const confirmError = document.getElementById('confirm-error');
+            const passwordValidation = document.getElementById('password-validation');
+
+            if (passwordError) passwordError.classList.add('hidden');
+            if (confirmError) confirmError.classList.add('hidden');
+            if (passwordValidation) passwordValidation.classList.add('hidden');
+        }
+
+        function resetToWelcome() {
+            // Réinitialiser complètement et retourner à l'écran de bienvenue
+            const form = document.getElementById('inscription-form');
+            if (form) form.reset();
+            showScreen('welcome-screen');
+        }
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            // Valider tous les champs
+            const isNomValid = validateField('nom');
+            const isPrenomValid = validateField('prenom');
+            const isTelephoneValid = validateField('telephone');
+            const isPasswordValid = validatePassword();
+            const isConfirmValid = validatePasswordConfirmation();
+
+            if (!isNomValid || !isPrenomValid || !isTelephoneValid || !isPasswordValid || !isConfirmValid) {
+                return;
+            }
+
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submit-text');
+
+            const formData = {
+                nom: document.getElementById('nom').value,
+                prenom: document.getElementById('prenom').value,
+                telephone: document.getElementById('telephone').value,
+                email: document.getElementById('email').value,
+                mot_de_passe: document.getElementById('mot_de_passe').value,
+                confirm_password: document.getElementById('confirm_password').value,
+                invitationToken: document.getElementById('invitation-token').value
+            };
+
+            const role = document.getElementById('role').value;
+
+            // Mettre à jour l'état du bouton
+            if (submitButton) submitButton.disabled = true;
+            if (submitText) submitText.textContent = 'Inscription en cours...';
+
+            try {
+                if (isDemoMode) {
+                    // Mode démo - simulation d'inscription réussie
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    showScreen('success-screen');
+                } else {
+                    // Tentative d'inscription réelle
+                    const response = await fetch(`${API_URL}/api/register/${role}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData),
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showScreen('success-screen');
+                    } else {
+                        throw new Error(result.message || 'Erreur lors de l\'inscription');
+                    }
+                }
+            } catch (error) {
+                console.error('Erreur d\'inscription:', error);
+
+                if (isDemoMode) {
+                    // En mode démo, même les erreurs mènent au succès pour la démonstration
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    showScreen('success-screen');
+                } else {
+                    alert('Erreur: ' + (error.message || 'Erreur de connexion au serveur'));
+                }
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+                if (submitText) submitText.textContent = 'Finaliser l\'inscription';
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ajouter les écouteurs d'événements
+            const form = document.getElementById('inscription-form');
+            if (form) {
+                form.addEventListener('submit', handleSubmit);
+            }
+
+            // Démarrer le processus de vérification
+            if (token) {
+                handleProcessInvitation();
+            } else {
+                showError("Token d'invitation manquant dans l'URL.");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

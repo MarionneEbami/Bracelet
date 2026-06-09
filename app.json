@@ -1,57 +1,95 @@
 {
-  "expo": {
-    "name": "AutiSenseApp",
-    "slug": "AutiSenseApp",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "autisenseapp",
-    "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
-
-    "ios": {
-      "supportsTablet": true
-    },
-
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true,
-      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE"],
-      "usesCleartextTraffic": true
-    },
-
-    "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
-    },
-
-    "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+    "expo": {
+        "name": "AutiSenseApp",
+        "slug": "AutiSenseApp",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/images/icon.png",
+        "scheme": "autisenseapp",
+        "userInterfaceStyle": "automatic",
+        "newArchEnabled": true,
+        "ios": {
+            "supportsTablet": true,
+            "infoPlist": {
+                "NSBluetoothAlwaysUsageDescription": "Cette app utilise Bluetooth pour se connecter à votre bracelet biométrique et recevoir des données de santé.",
+                "NSBluetoothPeripheralUsageDescription": "Cette app utilise Bluetooth pour se connecter à votre bracelet biométrique et recevoir des données de santé."
+            }
+        },
+        "android": {
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/images/adaptive-icon.png",
+                "backgroundColor": "#ffffff"
+            },
+            "edgeToEdgeEnabled": true,
+            "permissions": [
+                "INTERNET",
+                "ACCESS_NETWORK_STATE",
+                "BLUETOOTH",
+                "BLUETOOTH_ADMIN",
+                "BLUETOOTH_SCAN",
+                "BLUETOOTH_CONNECT",
+                "BLUETOOTH_ADVERTISE",
+                "ACCESS_FINE_LOCATION",
+                "ACCESS_COARSE_LOCATION"
+            ],
+            "usesCleartextTraffic": true,
+            "intentFilters": [{
+                    "action": "VIEW",
+                    "data": [{
+                        "scheme": "autisenseapp",
+                        "host": "accept-invitation"
+                    }],
+                    "category": ["BROWSABLE", "DEFAULT"]
+                },
+                {
+                    "action": "VIEW",
+                    "data": [{
+                        "scheme": "https",
+                        "host": "neurowatch-app.com",
+                        "pathPrefix": "/accept-invitation"
+                    }],
+                    "category": ["BROWSABLE", "DEFAULT"]
+                }
+            ]
+        },
+        "web": {
+            "bundler": "metro",
+            "output": "static",
+            "favicon": "./assets/images/favicon.png",
+            "port": 8081
+        },
+        "plugins": [
+            [
+                "expo-router",
+                {
+                    "origin": "https://neurowatch-app.com"
+                }
+            ],
+            [
+                "expo-splash-screen",
+                {
+                    "image": "./assets/images/splash-icon.png",
+                    "imageWidth": 200,
+                    "resizeMode": "contain",
+                    "backgroundColor": "#ffffff"
+                }
+            ],
+            "expo-secure-store", [
+                "@config-plugins/react-native-ble-plx",
+                {
+                    "isBluetoothRequired": true
+                }
+            ]
+        ],
+        "experiments": {
+            "typedRoutes": true
+        },
+        "extra": {
+            "EXPO_ROUTER_APP_ROOT": "app",
+            "EXPO_PUBLIC_API_URL": "http://localhost:3000/api"
+        },
+        "updates": {
+            "enabled": true
         }
-      ]
-    ],
-
-    "experiments": {
-      "typedRoutes": true
-    },
-
-    "extra": {
-      "EXPO_ROUTER_APP_ROOT": "app"
-    },
-
-    "updates": {
-      "enabled": false
     }
-  }
 }

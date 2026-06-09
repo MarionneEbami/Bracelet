@@ -1,4 +1,4 @@
-// src/services/AuthService.ts
+
 import { apiRequest, API_CONFIG } from '../../constants/api';
 
 export interface RegisterData {

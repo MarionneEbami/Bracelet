@@ -3,15 +3,27 @@ module.exports = function (api) {
   return {
     presets: ['babel-preset-expo'],
     plugins: [
-      'expo-router/babel',
       [
         'module-resolver',
         {
+          root: ['.'],
           alias: {
             '@': './',
+            '@components': './components',
+            '@assets': './assets',
           },
-        },
-      ],
-    ],
+          extensions: [
+            '.js',
+            '.jsx',
+            '.ts',
+            '.tsx',
+            '.android.js',
+            '.android.tsx',
+            '.ios.js',
+            '.ios.tsx'
+          ]
+        }
+      ]
+    ]
   };
 };

@@ -23,35 +23,22 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="predictions"
+        name="analyse"
         options={{
-          title: 'Prédictions',
+          title: 'Analyse',
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="psychology" size={size} color={color} />
+            <MaterialIcons name="analytics" size={size} color={color} />
           ),
         }}
       />
-      <Tabs.Screen
-        name="alerts"
-        options={{
-          title: 'Alertes',
-          tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="notifications" size={size} color={color} />
-          ),
-        }}
-      />
+      
       <Tabs.Screen name="profile" 
       options={ {
         tabBarLabel:'Profile',
-         tabBarIcon:({color})=><Ionicons name="people-circle" size={24} color={color} />
+         tabBarIcon:({color})=><Ionicons name="person" size={24} color={color} />
        } 
        }/>
-      <Tabs.Screen name="explore" 
-      options={ {
-        tabBarLabel:'Explore',
-         tabBarIcon:({color})=><Ionicons name="search" size={24} color={color} />
-       } 
-       }/>
+      
     </Tabs>
   );
 }

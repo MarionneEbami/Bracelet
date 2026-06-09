@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Card, Text, Button, Chip, useTheme } from 'react-native-paper';
+import { Card, Text, Button, Chip, DefaultTheme } from 'react-native-paper';
 import { MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import useBraceletData from '../../hooks/useBraceletData';
@@ -9,8 +9,21 @@ import { StatusCard } from '../../components/StatusCard';
 import { QuickActions } from '../../components/QuickActions';
 import { RecentActivity } from '../../components/RecentActivity';
 
+const theme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: '#2E7D32',        // Vert foncé
+    secondary: '#4CAF50',      // Vert moyen
+    tertiary: '#66BB6A',       // Vert clair
+    error: '#388E3C',          // Vert pour les erreurs aussi
+    success: '#4CAF50',        // Vert succès
+    warning: '#689F38',        // Vert olive pour les avertissements
+    info: '#66BB6A',           // Vert clair pour les infos
+  },
+};
+
 export default function HomeScreen() {
-  const theme = useTheme();
   const { braceletStatus, vitals, lastSync } = useBraceletData();
 
   return (
@@ -24,7 +37,7 @@ export default function HomeScreen() {
           <View style={styles.headerContent}>
             <View>
               <Text variant="headlineMedium" style={styles.headerTitle}>
-                NeuroGuard
+                NeuroWatch
               </Text>
               <Text variant="bodyMedium" style={styles.headerSubtitle}>
                 Surveillance intelligente et prédictive
@@ -49,33 +62,33 @@ export default function HomeScreen() {
             Signes Vitaux Actuels
           </Text>
           <View style={styles.vitalsGrid}>
-            <Card style={[styles.vitalCard, { backgroundColor: theme.colors.surfaceVariant }]}>
+                                    <Card style={[styles.vitalCard, { backgroundColor: '#C8E6C9' }]}>
               <Card.Content style={styles.vitalContent}>
-                <MaterialIcons name="favorite" size={24} color={theme.colors.error} />
+                <MaterialIcons name="favorite" size={24} color="#388E3C" />
                 <Text variant="bodySmall" style={styles.vitalLabel}>Fréquence Cardiaque</Text>
                 <Text variant="titleMedium" style={styles.vitalValue}>{vitals.heartRate} BPM</Text>
               </Card.Content>
             </Card>
 
-            <Card style={[styles.vitalCard, { backgroundColor: theme.colors.surfaceVariant }]}>
+            <Card style={[styles.vitalCard, { backgroundColor: '#C8E6C9' }]}>
               <Card.Content style={styles.vitalContent}>
-                <MaterialIcons name="thermostat" size={24} color={theme.colors.primary} />
+                <MaterialIcons name="thermostat" size={24} color="#2E7D32" />
                 <Text variant="bodySmall" style={styles.vitalLabel}>Température</Text>
-                <Text variant="titleMedium" style={styles.vitalValue}>{vitals.temperature}°C</Text>
+                <Text variant="titleMedium" style={styles.vitalValue}>{vitals.temperature.toFixed(1)}°C</Text>
               </Card.Content>
             </Card>
 
-            <Card style={[styles.vitalCard, { backgroundColor: theme.colors.surfaceVariant }]}>
+            <Card style={[styles.vitalCard, { backgroundColor: '#C8E6C9' }]}>
               <Card.Content style={styles.vitalContent}>
-                <MaterialIcons name="accessibility" size={24} color={theme.colors.secondary} />
+                <MaterialIcons name="accessibility" size={24} color="#4CAF50" />
                 <Text variant="bodySmall" style={styles.vitalLabel}>Activité</Text>
                 <Text variant="titleMedium" style={styles.vitalValue}>{vitals.activity}</Text>
               </Card.Content>
             </Card>
 
-            <Card style={[styles.vitalCard, { backgroundColor: theme.colors.surfaceVariant }]}>
+            <Card style={[styles.vitalCard, { backgroundColor: '#C8E6C9' }]}>
               <Card.Content style={styles.vitalContent}>
-                <MaterialIcons name="psychology" size={24} color="#FF9800" />
+                <MaterialIcons name="psychology" size={24} color="#66BB6A" />
                 <Text variant="bodySmall" style={styles.vitalLabel}>Niveau de Stress</Text>
                 <Text variant="titleMedium" style={styles.vitalValue}>{vitals.stressLevel}</Text>
               </Card.Content>
@@ -83,9 +96,9 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* AI Prediction Status */}
+        {/* AI Prediction Status - Modifié en vert */}
         <View style={styles.section}>
-          <Card style={[styles.predictionCard, { backgroundColor: theme.colors.tertiary }]}>
+          <Card style={[styles.predictionCard, { backgroundColor: '#4CAF50' }]}>
             <Card.Content>
               <View style={styles.predictionHeader}>
                 <MaterialIcons name="psychology" size={32} color="#FFFFFF" />
@@ -199,4 +212,4 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
     borderColor: '#FFFFFF',
   },
-});
+});  

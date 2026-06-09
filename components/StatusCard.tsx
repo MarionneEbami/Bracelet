@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { Card, Text, Chip, useTheme } from 'react-native-paper';
+import { Card, Text, useTheme } from 'react-native-paper';
 import { MaterialIcons } from '@expo/vector-icons';
 
 interface StatusCardProps {
   title: string;
-  status: 'connected' | 'disconnected' | 'low-battery';
-  lastSync: string;
+  status: 'connected' | 'disconnected' | 'syncing' | 'low-battery';
+  lastSync: Date | string;
 }
 
 export function StatusCard({ title, status, lastSync }: StatusCardProps) {
@@ -17,23 +17,26 @@ export function StatusCard({ title, status, lastSync }: StatusCardProps) {
       case 'connected':
         return {
           icon: 'bluetooth-connected' as const,
-          color: theme.colors.secondary,
-          label: 'Connecté',
-          bgColor: theme.colors.surfaceVariant,
+          color: theme.colors.primary,
+          text: 'Connecté',
         };
       case 'disconnected':
         return {
           icon: 'bluetooth-disabled' as const,
           color: theme.colors.error,
-          label: 'Déconnecté',
-          bgColor: '#FFEBEE',
+          text: 'Déconnecté',
+        };
+      case 'syncing':
+        return {
+          icon: 'sync' as const,
+          color: theme.colors.secondary,
+          text: 'Synchronisation...',
         };
       case 'low-battery':
         return {
           icon: 'battery-alert' as const,
-          color: '#FF9800',
-          label: 'Batterie Faible',
-          bgColor: '#FFF3E0',
+          color: theme.colors.error,
+          text: 'Batterie faible',
         };
     }
   };
@@ -41,25 +44,30 @@ export function StatusCard({ title, status, lastSync }: StatusCardProps) {
   const statusInfo = getStatusInfo();
 
   return (
-    <Card style={[styles.card, { backgroundColor: statusInfo.bgColor }]}>
+        <Card style={[styles.card, { backgroundColor: '#BEF0BFFF' }]}>
       <Card.Content>
-        <View style={styles.header}>
-          <Text variant="titleMedium" style={[styles.title, { color: theme.colors.onSurface }]}>
-            {title}
-          </Text>
-          <MaterialIcons name={statusInfo.icon} size={24} color={statusInfo.color} />
-        </View>
-        
         <View style={styles.content}>
-          <Chip 
-            mode="outlined" 
-            style={[styles.statusChip, { borderColor: statusInfo.color }]}
-            textStyle={{ color: statusInfo.color }}
-          >
-            {statusInfo.label}
-          </Chip>
-          <Text variant="bodySmall" style={[styles.lastSync, { color: theme.colors.onSurfaceVariant }]}>
-            Dernière synchronisation: {lastSync}
+          <View style={styles.statusInfo}>
+            <MaterialIcons 
+              name={statusInfo.icon} 
+              size={24} 
+              color={statusInfo.color} 
+            />
+            <View style={styles.textInfo}>
+              <Text variant="titleMedium" style={styles.title}>{title}</Text>
+              <Text variant="bodyMedium" style={[styles.status, { color: statusInfo.color }]}>
+                {statusInfo.text}
+              </Text>
+            </View>
+          </View>
+          <Text variant="bodySmall" style={styles.lastSync}>
+            Dernière synchro: {typeof lastSync === 'string' 
+              ? lastSync 
+              : lastSync.toLocaleTimeString('fr-FR', { 
+                  hour: '2-digit', 
+                  minute: '2-digit' 
+                })
+            }
           </Text>
         </View>
       </Card.Content>
@@ -71,22 +79,25 @@ const styles = StyleSheet.create({
   card: {
     elevation: 2,
   },
-  header: {
+  content: {
+    gap: 8,
+  },
+  statusInfo: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    gap: 12,
+  },
+  textInfo: {
+    flex: 1,
   },
   title: {
     fontWeight: '600',
   },
-  content: {
-    gap: 8,
-  },
-  statusChip: {
-    alignSelf: 'flex-start',
+  status: {
+    fontWeight: '500',
   },
   lastSync: {
-    fontSize: 12,
+    opacity: 0.7,
+    marginLeft: 36,
   },
 });
